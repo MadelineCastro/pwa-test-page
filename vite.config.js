@@ -10,7 +10,7 @@ export default defineConfig({
       // cuando hay versión nueva, el navegador muestra un prompt para que el usuario decida si actualizar o no.
       registerType: 'prompt',
 
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['favicon.ico', 'logo.svg', 'apple-touch-icon-180x180.png'],
 
       // manifest de PWA
       manifest: {
@@ -24,6 +24,7 @@ export default defineConfig({
         theme_color: '#f97316',
         background_color: '#fff7ed',
         icons: [
+          { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
           {
