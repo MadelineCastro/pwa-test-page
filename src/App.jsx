@@ -1,3 +1,5 @@
+import PetForm from './components/PetForm'
+import PetList from './components/PetList'
 import { usePets } from './hooks/usePets'
 
 function App() {
@@ -5,22 +7,13 @@ function App() {
 
   return (
     <main className="app">
-      <header>
-        <h1>🐾 Mascotas de la Empresa</h1>
-        <p>Registra las mascotas de tus compañeros.</p>
+      <header className="app-header">
+        <h1>Mascotas de la Empresa de Canella</h1>
+        <p>¡Registra las mascotas de tus compañeros!</p>
       </header>
 
-      <button onClick={() => addPet({ name: 'Firulais', age: 3, owner: 'Ana' })}>
-        Agregar mascota de prueba
-      </button>
-      <ul>
-        {pets.map((pet) => (
-          <li key={pet.id}>
-            {pet.name} ({pet.age} años) — de {pet.owner}{' '}
-            <button onClick={() => removePet(pet.id)}>Eliminar</button>
-          </li>
-        ))}
-      </ul>
+      <PetForm onAdd={addPet} />
+      <PetList pets={pets} onRemove={removePet} />
     </main>
   )
 }
