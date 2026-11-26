@@ -12,11 +12,11 @@ export default defineConfig({
     ...preset,
     maskable: {
       ...preset.maskable,
-      resizeOptions: { background: '#f97316' },
+      resizeOptions: { background: '#7c3aed' },
     },
     apple: {
       ...preset.apple,
-      resizeOptions: { background: '#f97316' },
+      resizeOptions: { background: '#7c3aed' },
     },
   },
   images: ['public/logo.svg'],

@@ -1,0 +1,264 @@
+/* ==========================================================
+   Variables
+   ========================================================== */
+:root {
+  --color-primary: #7c3aed;
+  --color-primary-hover: #6d28d9;
+  --color-primary-soft: #ede9fe;
+  --color-danger: #dc2626;
+
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-text: #18181b;
+  --color-muted: #71717a;
+  --color-border: #e4e4e7;
+
+  --radius: 8px;
+
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Modo oscuro automático según el sistema */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #a78bfa;
+    --color-primary-hover: #c4b5fd;
+    --color-primary-soft: #2e1065;
+    --color-danger: #f87171;
+
+    --color-bg: #09090b;
+    --color-surface: #18181b;
+    --color-text: #fafafa;
+    --color-muted: #a1a1aa;
+    --color-border: #27272a;
+  }
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* ==========================================================
+   Layout
+   ========================================================== */
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: calc(2rem + env(safe-area-inset-top)) 1rem
+    calc(2rem + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .app {
+    grid-template-columns: 320px 1fr;
+    align-items: start;
+  }
+
+  .app-header {
+    grid-column: 1 / -1;
+  }
+
+  .pet-form {
+    position: sticky;
+    top: 2rem;
+  }
+}
+
+/* ==========================================================
+   Encabezado
+   ========================================================== */
+.app-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.app-header p {
+  color: var(--color-muted);
+}
+
+/* ==========================================================
+   Paneles (formulario y lista)
+   ========================================================== */
+.pet-form,
+.pet-list {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.pet-form h2,
+.pet-list h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ==========================================================
+   Formulario
+   ========================================================== */
+.pet-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.field input::placeholder {
+  color: var(--color-muted);
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.form-error {
+  color: var(--color-danger);
+  font-size: 0.875rem;
+}
+
+/* ==========================================================
+   Botones
+   ========================================================== */
+.btn {
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.65rem 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-primary {
+    color: #09090b;
+  }
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--color-muted);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.875rem;
+}
+
+.btn-danger:hover {
+  color: var(--color-danger);
+}
+
+/* ==========================================================
+   Lista de mascotas
+   ========================================================== */
+.count {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+}
+
+.pet-list ul {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.pet-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.pet-info {
+  min-width: 0; /* permite que el texto largo se corte con "..." */
+}
+
+.pet-info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pet-info p {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.pet-info strong {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.empty {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
