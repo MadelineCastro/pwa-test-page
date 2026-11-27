@@ -2,7 +2,7 @@
 
 PWA de prueba hecha con **React + Vite** para registrar las mascotas de las personas de la empresa (nombre, edad y dueño).
 
-**Demo:** https://URL.vercel.app
+**Demo:** https://pwa-test-page.vercel.app/
 
 ## Características
 
