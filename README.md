@@ -1,16 +1,50 @@
-# React + Vite
+# Mascotas de la Empresa
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+PWA de prueba hecha con **React + Vite** para registrar las mascotas de las personas de la empresa (nombre, edad y dueño).
 
-Currently, two official plugins are available:
+**Demo:** https://URL.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Características
 
-## React Compiler
+- Instalable en computadora, Android e iPhone
+- Funciona sin conexión (service worker con Workbox)
+- Avisa cuando hay una versión nueva
+- Datos guardados en `localStorage` (en cada dispositivo)
+- Modo oscuro automático
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías
 
-## Expanding the ESLint configuration
+- [React](https://react.dev) + [Vite](https://vite.dev)
+- [vite-plugin-pwa](https://vite-pwa-org.netlify.app) (manifest + service worker)
+- [@vite-pwa/assets-generator](https://vite-pwa-org.netlify.app/assets-generator/) (íconos)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Cómo correrlo
+
+```bash
+npm install
+npm run dev          # desarrollo
+npm run build        # build de producción
+npm run preview      # probar el build (aquí se prueba la PWA)
+```
+
+Para regenerar los íconos después de cambiar `public/logo.svg`:
+
+```bash
+npm run generate-pwa-assets
+```
+
+## Estructura
+
+```
+src/
+├── components/
+│   ├── OfflineBanner.jsx   # barra de "Sin conexión"
+│   ├── PetForm.jsx         # formulario para agregar
+│   ├── PetList.jsx         # lista de mascotas
+│   └── ReloadPrompt.jsx    # aviso de nueva versión / listo offline
+├── hooks/
+│   ├── useOnlineStatus.js  # detecta si hay internet
+│   └── usePets.js          # lógica + localStorage
+├── App.jsx
+└── index.css
+```
